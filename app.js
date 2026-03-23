@@ -193,7 +193,12 @@ function captureFrameSignature() {
   canvas.height = FRAME_SAMPLE_HEIGHT;
   context.drawImage(video, 0, 0, FRAME_SAMPLE_WIDTH, FRAME_SAMPLE_HEIGHT);
 
-  const frame = context.getImageData(0, 0, FRAME_SAMPLE_WIDTH, FRAME_SAMPLE_HEIGHT).data;
+  const frame = context.getImageData(
+    0,
+    0,
+    FRAME_SAMPLE_WIDTH,
+    FRAME_SAMPLE_HEIGHT,
+  ).data;
 
   for (let blockY = 0; blockY < SIGNATURE_HEIGHT; blockY += 1) {
     for (let blockX = 0; blockX < SIGNATURE_WIDTH; blockX += 1) {
@@ -409,9 +414,15 @@ function syncSummary() {
   recordingStartedText.textContent = sessionSummary
     ? formatTimestamp(sessionSummary.startedAt)
     : "-";
-  recordingElapsedText.textContent = formatDuration(sessionSummary?.elapsedMs ?? 0);
-  presentDurationText.textContent = formatDuration(sessionSummary?.presentMs ?? 0);
-  absentDurationText.textContent = formatDuration(sessionSummary?.absentMs ?? 0);
+  recordingElapsedText.textContent = formatDuration(
+    sessionSummary?.elapsedMs ?? 0,
+  );
+  presentDurationText.textContent = formatDuration(
+    sessionSummary?.presentMs ?? 0,
+  );
+  absentDurationText.textContent = formatDuration(
+    sessionSummary?.absentMs ?? 0,
+  );
   presentPercentText.textContent = formatPercent(presentRatio);
   absentPercentText.textContent = formatPercent(absentRatio);
   presentBar.style.width = `${presentRatio}%`;
@@ -500,7 +511,13 @@ function canUseCameraInCurrentContext() {
   }
 
   const hostname = location.hostname.replace(/^\[|\]$/g, "");
-  const loopbackHosts = new Set(["localhost", "127.0.0.1", "::", "::1", "0.0.0.0"]);
+  const loopbackHosts = new Set([
+    "localhost",
+    "127.0.0.1",
+    "::",
+    "::1",
+    "0.0.0.0",
+  ]);
   return loopbackHosts.has(hostname);
 }
 
